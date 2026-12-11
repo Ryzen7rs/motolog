@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoLog — Облік пального та ТО</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>MotoLog</h1>
+        <p class="subtitle">Трекер витрати пального, вартості кілометра та інтервалів ТО</p>
+      </div>
+      <div class="header-actions">
+        <button id="exportBtn" class="btn btn-secondary">Експорт JSON</button>
+        <label class="btn btn-secondary file-label">
+          Імпорт JSON
+          <input type="file" id="importInput" accept=".json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <!-- Зведена статистика -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Загальний пробіг</span>
+        <strong class="stat-value" id="totalDistance">0 км</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Середня витрата</span>
+        <strong class="stat-value" id="avgConsumption">0.00 л/100 км</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Витрачено на пальне</span>
+        <strong class="stat-value" id="totalCost">0 грн</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Вартість 1 км</span>
+        <strong class="stat-value" id="costPerKm">0.00 грн/км</strong>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <!-- Форма додавання заправки -->
+      <section class="card">
+        <h2>Додати заправку</h2>
+        <form id="fuelForm" class="form">
+          <div class="form-group">
+            <label for="dateInput">Дата</label>
+            <input type="date" id="dateInput" required />
+          </div>
+          <div class="form-group">
+            <label for="distanceInput">Пройдено з попередньої заправки (км)</label>
+            <input type="number" id="distanceInput" min="1" step="0.1" placeholder="Наприклад, 215" required />
+          </div>
+          <div class="form-group">
+            <label for="litersInput">Залито пального (л)</label>
+            <input type="number" id="litersInput" min="0.1" step="0.01" placeholder="Наприклад, 8.4" required />
+          </div>
+          <div class="form-group">
+            <label for="priceInput">Ціна за 1 літр (грн)</label>
+            <input type="number" id="priceInput" min="1" step="0.01" placeholder="Наприклад, 56.50" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Зберегти запис</button>
+        </form>
+      </section>
+
+      <!-- Трекер ресурсу розхідників (ТО) -->
+      <section class="card">
+        <h2>Ресурс розхідників (ТО)</h2>
+        <p class="hint">Пробіг нараховується автоматично після кожної заправки.</p>
+        <div id="maintenanceList" class="maintenance-list"></div>
+      </section>
+    </main>
+
+    <!-- Історія поїздок -->
+    <section class="card history-section">
+      <div class="history-header">
+        <h2>Історія заправок</h2>
+        <button id="clearAllBtn" class="btn btn-danger">Очистити все</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Пробіг</th>
+              <th>Пальне</th>
+              <th>Витрата</th>
+              <th>Сума</th>
+              <th>Дія</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
